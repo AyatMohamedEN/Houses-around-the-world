@@ -31,25 +31,22 @@
   }
   @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
 
-  /* علم فوق الصورة */
   .img-container .flag-badge {
     position: absolute; top: 12px; right: 12px;
-    font-size: 36px; line-height: 1;
-    background: rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(8px);
-    padding: 6px 10px; border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-    z-index: 3;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-    transition: transform 0.3s;
+    width: 50px; height: 34px;
+    background: #fff; border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.9);
+    overflow: hidden; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
   }
-  .img-container .flag-badge:hover { transform: scale(1.1); }
+  .img-container .flag-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .panel-body { padding: 20px 22px 22px; }
   #info-panel h2 { font-size: 1.35em; margin-bottom: 4px; color: #7dd3fc; line-height: 1.3; }
-  .subtitle { font-size: 0.9em; color: #cbd5e1; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(100,180,255,0.2); display: flex; align-items: center; gap: 6px; }
-  .subtitle .flag-inline { font-size: 1.2em; }
+  .subtitle { font-size: 0.9em; color: #cbd5e1; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(100,180,255,0.2); display: flex; align-items: center; gap: 8px; }
+  .subtitle .flag-inline { display: inline-block; width: 24px; height: 16px; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
+  .subtitle .flag-inline img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .text { font-size: 1.05em; line-height: 1.8; color: #cbd5e1; margin-bottom: 16px; }
   .text strong { color: #fbbf24; }
   .tag { display: inline-block; background: rgba(251, 191, 36, 0.15); color: #fbbf24; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; margin: 3px; }
@@ -84,17 +81,19 @@
   }
   #country-list h3 { color: #7dd3fc; font-size: 0.78em; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
   .country-btn {
-    display: block; width: 100%; background: rgba(100,180,255,0.1);
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; background: rgba(100,180,255,0.1);
     border: 1px solid rgba(100,180,255,0.2); color: #cbd5e1; padding: 7px 12px;
     border-radius: 8px; margin-bottom: 5px; cursor: pointer; font-size: 0.85em;
     text-align: left; transition: 0.2s;
   }
   .country-btn:hover { background: rgba(125, 211, 252, 0.25); color: #fff; border-color: #7dd3fc; }
+  .country-btn img.flag-mini { width: 20px; height: 14px; border-radius: 2px; object-fit: cover; border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
 
   @media (max-width: 600px) {
     #info-panel { width: calc(100vw - 24px); left: 12px; top: auto; bottom: 12px; max-height: 55vh; }
     .img-container { height: 140px; }
-    .img-container .flag-badge { font-size: 28px; padding: 4px 8px; }
+    .img-container .flag-badge { width: 40px; height: 28px; top: 8px; right: 8px; }
     #country-list { display: none; }
     #header { top: 10px; right: 10px; }
     #header h1 { font-size: 0.95em; }
@@ -119,7 +118,9 @@
   <div class="img-container">
     <img id="panel-img" class="panel-img" src="" alt="">
     <div id="img-loader" class="loader"></div>
-    <div id="flag-badge" class="flag-badge">🇪🇬</div>
+    <div class="flag-badge">
+      <img id="flag-badge-img" src="" alt="flag">
+    </div>
   </div>
   <div class="panel-body">
     <h2 id="panel-title"></h2>
@@ -131,15 +132,33 @@
 
 <div id="country-list">
   <h3>Houses</h3>
-  <button class="country-btn" onclick="goToLocation('egypt-new')">🇪🇬 New Houses - Egypt</button>
-  <button class="country-btn" onclick="goToLocation('egypt-old')">🇪🇬 Old Houses - Egypt</button>
-  <button class="country-btn" onclick="goToLocation('uk-terrace')">🇬🇧 Terraced Houses</button>
-  <button class="country-btn" onclick="goToLocation('uk-cottage')">🇬🇧 Old Cottage</button>
-  <button class="country-btn" onclick="goToLocation('usa-new')">🇺🇸 New Big House</button>
-  <button class="country-btn" onclick="goToLocation('uae-apartment')">🇦🇪 Apartment Building</button>
-  <button class="country-btn" onclick="goToLocation('usa-houseboat')">🇺🇸 Houseboat</button>
-  <button class="country-btn" onclick="goToLocation('iceland-house')">🇮🇸 House in Iceland</button>
-  <button class="country-btn" onclick="goToLocation('spain-cave')">🇪🇸 Cave House</button>
+  <button class="country-btn" onclick="goToLocation('egypt-new')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/eg.png" alt="eg"> New Houses - Egypt
+  </button>
+  <button class="country-btn" onclick="goToLocation('egypt-old')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/eg.png" alt="eg"> Old Houses - Egypt
+  </button>
+  <button class="country-btn" onclick="goToLocation('uk-terrace')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/gb.png" alt="gb"> Terraced Houses
+  </button>
+  <button class="country-btn" onclick="goToLocation('uk-cottage')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/gb.png" alt="gb"> Old Cottage
+  </button>
+  <button class="country-btn" onclick="goToLocation('qatar-new')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/qa.png" alt="qa"> New Big House
+  </button>
+  <button class="country-btn" onclick="goToLocation('uae-apartment')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/ae.png" alt="ae"> Apartment Building
+  </button>
+  <button class="country-btn" onclick="goToLocation('usa-houseboat')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/us.png" alt="us"> Houseboat
+  </button>
+  <button class="country-btn" onclick="goToLocation('iceland-house')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/is.png" alt="is"> House in Iceland
+  </button>
+  <button class="country-btn" onclick="goToLocation('spain-cave')">
+    <img class="flag-mini" src="https://flagcdn.com/w40/es.png" alt="es"> Cave House
+  </button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -150,7 +169,7 @@ const locations = [
     id: 'egypt-new',
     name: 'New Houses in Egypt',
     country: 'Egypt',
-    flag: '🇪🇬',
+    flagCode: 'eg',
     lat: 30.05, lng: 31.35,
     img: 'https://talaatmoustafa.com/wp-content/uploads/2023/11/Privado-Community-1-scaled.webp',
     text: 'Egypt has some <strong>very new houses</strong>.',
@@ -160,7 +179,7 @@ const locations = [
     id: 'egypt-old',
     name: 'Old Houses in Egypt',
     country: 'Egypt',
-    flag: '🇪🇬',
+    flagCode: 'eg',
     lat: 26.82, lng: 30.80,
     img: 'https://aqarmap.com.eg/ar/advice/wp-content/uploads/2020/02/%D8%A3%D8%A8%D8%B1%D8%B2-%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%BA%D9%88%D8%B1%D9%8A%D8%A9.jpg',
     text: 'Egypt has some <strong>very old houses</strong>.',
@@ -170,7 +189,7 @@ const locations = [
     id: 'uk-terrace',
     name: 'Terraced Houses',
     country: 'United Kingdom',
-    flag: '🇬🇧',
+    flagCode: 'gb',
     lat: 53.48, lng: -2.24,
     img: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Terrace_houses_in_Lloyd_Street_South%2C_Moss_Side%2C_Manchester_-_panoramio.jpg',
     text: 'In the UK, some people live in <strong>terraced houses</strong>.',
@@ -180,19 +199,19 @@ const locations = [
     id: 'uk-cottage',
     name: 'A Cottage in the UK',
     country: 'United Kingdom',
-    flag: '🇬🇧',
+    flagCode: 'gb',
     lat: 54.20, lng: -2.80,
     img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800&q=80&auto=format&fit=crop',
     text: 'This is a <strong>cottage</strong> in the UK. It is <strong>old</strong>.',
     tags: ['Cottage', 'Old', 'UK']
   },
   {
-    id: 'usa-new',
+    id: 'qatar-new',
     name: 'A New House',
-    country: 'United States',
-    flag: '🇺🇸',
-    lat: 40.71, lng: -74.00,
-    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&auto=format&fit=crop',
+    country: 'Qatar',
+    flagCode: 'qa',
+    lat: 25.28, lng: 51.53,
+    img: 'https://img.jamesedition.com/listing_images/2024/11/27/10/07/45/526caea6-7094-403c-8cc2-7281bd098265/je/1040x620xc.jpg',
     text: 'This is a <strong>new house</strong>. It is <strong>big</strong>.',
     tags: ['New', 'Big', 'House']
   },
@@ -200,7 +219,7 @@ const locations = [
     id: 'uae-apartment',
     name: 'An Apartment Building',
     country: 'Dubai, UAE',
-    flag: '🇦🇪',
+    flagCode: 'ae',
     lat: 25.20, lng: 55.27,
     img: 'https://storage.dxboffplan.com/files/2022/06/1-Residences-at-Wasl1-in-Dubai-UAE.jpg?format=webp&quality=75',
     text: 'This is an <strong>apartment building</strong>. It is <strong>new</strong>.',
@@ -210,7 +229,7 @@ const locations = [
     id: 'usa-houseboat',
     name: 'A Houseboat',
     country: 'San Francisco, USA',
-    flag: '🇺🇸',
+    flagCode: 'us',
     lat: 37.80, lng: -122.42,
     img: 'https://media.vrbo.com/lodging/75000000/74620000/74614400/74614383/9db1b2d3.jpg?impolicy=resizecrop&rw=1200&ra=fit',
     text: 'Some homes are unusual. This is a <strong>houseboat</strong> in San Francisco, USA.',
@@ -220,7 +239,7 @@ const locations = [
     id: 'iceland-house',
     name: 'A House in Iceland',
     country: 'Iceland',
-    flag: '🇮🇸',
+    flagCode: 'is',
     lat: 64.96, lng: -19.02,
     img: 'https://passportandbaggage.com/wp-content/uploads/2022/06/Sod-Houses-6.jpg',
     text: 'This is a house in <strong>Iceland</strong>. Iceland is <strong>cold</strong>. The house is <strong>warm</strong>!',
@@ -230,7 +249,7 @@ const locations = [
     id: 'spain-cave',
     name: 'A House in a Cave',
     country: 'Spain',
-    flag: '🇪🇸',
+    flagCode: 'es',
     lat: 37.30, lng: -3.60,
     img: 'https://europe.stripes.com/incoming/ow3vfe-adobestock_442715558.jpeg/alternates/LANDSCAPE_910/AdobeStock_442715558.jpeg',
     text: 'This house is in <strong>Spain</strong>. It is in a <strong>cave</strong>.',
@@ -365,7 +384,7 @@ function selectLocation(loc) {
   autoRotate = false; isAnimatingToTarget = true; hideHint();
   const imgEl = document.getElementById('panel-img');
   const loader = document.getElementById('img-loader');
-  const flagBadge = document.getElementById('flag-badge');
+  const flagBadgeImg = document.getElementById('flag-badge-img');
   
   loader.style.display = 'block';
   imgEl.style.opacity = '0.5';
@@ -381,12 +400,14 @@ function selectLocation(loc) {
   };
   imgEl.src = loc.img; imgEl.alt = loc.name;
 
-  // علم فوق الصورة
-  flagBadge.textContent = loc.flag;
+  flagBadgeImg.src = `https://flagcdn.com/w80/${loc.flagCode}.png`;
+  flagBadgeImg.alt = loc.country + ' flag';
   
   document.getElementById('panel-title').textContent = loc.name;
-  // subtitle: علم + اسم الدولة
-  document.getElementById('panel-subtitle').innerHTML = `<span class="flag-inline">${loc.flag}</span> ${loc.country}`;
+  document.getElementById('panel-subtitle').innerHTML = `
+    <span class="flag-inline"><img src="https://flagcdn.com/w40/${loc.flagCode}.png" alt="${loc.flagCode}"></span>
+    ${loc.country}
+  `;
   document.getElementById('panel-text').innerHTML = loc.text;
   document.getElementById('panel-tags').innerHTML = loc.tags.map(t => `<span class="tag">${t}</span>`).join('');
   document.getElementById('info-panel').classList.add('show');
